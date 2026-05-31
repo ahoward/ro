@@ -1,0 +1,5 @@
+# build artifacts + fetched deps — rebuilt via `shards install && crystal build`
+/ro
+/lib/
+/bin/
+*.dwarf

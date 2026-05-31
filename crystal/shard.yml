@@ -1,0 +1,18 @@
+name: ro-crystal
+version: 0.1.0
+description: |
+  Spike / proof-of-concept: ro's directory-as-database core, in Crystal.
+  Companion to the spinel/ spike — same scope, idiomatic (no C shims).
+
+targets:
+  ro:
+    main: src/ro.cr
+
+dependencies:
+  markd:
+    github: icyleaf/markd
+    version: ~> 0.5.0
+
+crystal: ">= 1.11.0"
+
+license: MIT

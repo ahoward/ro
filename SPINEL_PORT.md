@@ -290,3 +290,33 @@ faster, and avoids both bugs. (Add to §7b idioms list.)
 - UTF-8/ASCII only → fine for typical markdown/yaml; note as a limitation.
 - Spinel is experimental; type inference may need RBS seeds (`sig/`) for
   hot/ambiguous methods.
+
+## 9. Comparison: spinel vs crystal (same spike, both built)
+
+The same ro core was built a second time in Crystal (`../crystal/`) — another
+"spinel space" language (clean Ruby-ish syntax, native binary, easy C FFI) but
+production-mature and batteries-included. Measured on this machine, same fixtures:
+
+|                    | spinel                      | crystal                  |
+|--------------------|-----------------------------|--------------------------|
+| source written     | 889 lines / 25.7 KB         | **290 lines / 8.2 KB**   |
+| languages / files  | Ruby + 3 C shims (4 files)  | **Crystal only (1 file)**|
+| C shims needed      | 3 (dir / yaml / markdown)   | **0** (stdlib + 1 shard) |
+| binary size         | **0.07 MB** (+0.05 MB shims)| 1.79 MB                  |
+| render each         | **1.9 ms**                  | 4.3 ms                   |
+| tree each           | **2.0 ms**                  | 4.2 ms                   |
+| RSS                 | **1.9 MB**                  | 4.1 MB                   |
+| memory safety       | manual (ASan-verified)      | **GC, automatic**        |
+| maturity            | experimental                | **production**           |
+
+**Why crystal needs no shims:** spinel's stdlib has no directory listing, no
+YAML, no markdown — all three had to be hand-written C FFI shims. Crystal ships
+`Dir`, `YAML`, `JSON` in stdlib and markdown is one shard (`markd`). Crystal also
+gives nilable types (`Node?`) for free — no sentinel-object idiom, no
+hash-miss-sentinel footgun, no regex-engine workarounds; the gsub captures, JSON
+escaping, etc. that fought us in spinel just work.
+
+**Verdict:** spinel wins raw footprint (3× smaller-than-shims binary, ~½ the RAM,
+~2× faster cold start). Crystal wins build/maintain cost decisively (⅓ the code,
+one language, zero C, automatic memory). For shipping a tool today → crystal.
+Spinel is the bet on minimal native footprint for Ruby-ish code as it matures.
