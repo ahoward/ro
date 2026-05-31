@@ -15,6 +15,17 @@ with `ro`, you can separate your content from presentation, like a sane and dece
 > github's gentle, peaceful hush
 > simplicity reigns
 
+---
+
+> 🧪 **Spike / proof-of-concept:** [`spinel/`](spinel/) explores porting `ro`'s
+> core (the directory-as-database model) to [Matz's Spinel](https://github.com/matz/spinel)
+> AOT compiler, producing a single, very fast, standalone native CLI
+> (~500× faster cold-start than `require "ro"` in early measurements). It is an
+> **experiment, not part of the gem** — see [`spinel/README.md`](spinel/README.md)
+> and [`SPINEL_PORT.md`](SPINEL_PORT.md).
+
+---
+
 README
 ------
 
